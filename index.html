@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eid Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle, #0f2027, #000000);
+    color: white;
+    text-align: center;
+}
+
+/* 🌌 Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: 0.8;
+}
+
+/* 💖 Floating hearts */
+.heartFloat {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding-top: 40px;
+}
+
+h1 {
+    color: gold;
+}
+
+/* 💬 typing */
+#typing {
+    font-size: 24px;
+    margin-top: 20px;
+    min-height: 60px;
+}
+
+#msg {
+    display: none;
+    font-size: 22px;
+    margin-top: 20px;
+    color: pink;
+}
+
+/* 🎮 Game */
+#game {
+    display: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* 🎇 fireworks */
+.fire {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: yellow;
+    border-radius: 50%;
+}
+
+/* 💌 final screen */
+#final {
+    display: none;
+    font-size: 28px;
+    color: lightgreen;
+    margin-top: 40px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: gold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<div class="container">
+
+<h1>🌙 Eid Mubarak 🌙</h1>
+
+<input type="text" id="name" placeholder="Enter name 💖">
+<br><br>
+<button onclick="start()">Start ✨</button>
+
+<div id="typing"></div>
+<div id="msg"></div>
+
+<div id="game">
+<h3>💖 Catch Love 💖</h3>
+Score: <span id="score">0</span>
+</div>
+
+<div id="final"></div>
+
+</div>
+
+<script>
+
+/* 🌌 Stars */
+for(let i=0;i<120;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.top=Math.random()*window.innerHeight+"px";
+ s.style.left=Math.random()*window.innerWidth+"px";
+ document.body.appendChild(s);
+}
+
+/* 💖 Floating hearts */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heartFloat";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*window.innerWidth+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+},500);
+
+/* 🎇 Fireworks */
+document.onclick=(e)=>{
+ for(let i=0;i<20;i++){
+  let f=document.createElement("div");
+  f.className="fire";
+  f.style.left=e.clientX+"px";
+  f.style.top=e.clientY+"px";
+  document.body.appendChild(f);
+
+  let angle=Math.random()*360;
+  let dist=Math.random()*100;
+
+  let x=Math.cos(angle)*dist;
+  let y=Math.sin(angle)*dist;
+
+  f.animate([
+   {transform:"translate(0,0)",opacity:1},
+   {transform:`translate(${x}px,${y}px)`,opacity:0}
+  ],{duration:800});
+
+  setTimeout(()=>f.remove(),800);
+ }
+}
+
+/* 💬 Story typing */
+let texts=[
+ "Aap kon ho...? 🤍",
+ "Shayad ek dost...",
+ "Shayad us se bhi zyada... 💭",
+ "Pata nahi kyun...",
+ "Lekin har Eid par sab se pehle aap yaad aate ho 💖"
+];
+
+let tIndex=0, char=0;
+
+function type(){
+ if(char<texts[tIndex].length){
+  document.getElementById("typing").innerHTML+=texts[tIndex][char];
+  char++;
+  setTimeout(type,40);
+ } else {
+  setTimeout(()=>{
+   document.getElementById("typing").innerHTML="";
+   char=0;
+   tIndex++;
+   if(tIndex<texts.length) type();
+   else showMsg();
+  },1000);
+ }
+}
+
+/* 💖 Start */
+function start(){
+ document.getElementById("music").play();
+ type();
+}
+
+/* 💌 Message */
+function showMsg(){
+ let name=document.getElementById("name").value || "Someone Special";
+
+ let msg=document.getElementById("msg");
+ msg.style.display="block";
+ msg.innerHTML=
+ "Eid Mubarak "+name+" 💖<br><br>"+
+ "Sach kahun... aap meri life ka bohat important part ban chuke ho 🌙❤️";
+
+ setTimeout(startGame,2000);
+}
+
+/* 🎮 Game */
+let score=0;
+
+function startGame(){
+ document.getElementById("game").style.display="block";
+
+ let gameLoop=setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  document.body.appendChild(h);
+
+  let fall=setInterval(()=>{
+   h.style.top=(h.offsetTop+5)+"px";
+   if(h.offsetTop>window.innerHeight){
+    h.remove();
+    clearInterval(fall);
+   }
+  },30);
+
+  h.onclick=()=>{
+   score++;
+   document.getElementById("score").innerText=score;
+   h.remove();
+   clearInterval(fall);
+
+   if(score>=10){
+    clearInterval(gameLoop);
+    endGame();
+   }
+  };
+
+ },700);
+}
+
+/* 💌 Final Reveal */
+function endGame(){
+ document.getElementById("final").style.display="block";
+ document.getElementById("final").innerHTML=
+ "💖 You win my heart 💖<br><br>"+
+ "Eid Mubarak once again...<br>"+
+ "Aur haan... aap sirf dost nahi ho 😌❤️";
+}
+
+</script>
+
+</body>
+</html>
